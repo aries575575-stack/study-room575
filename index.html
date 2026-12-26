@@ -60,7 +60,13 @@ ul{list-style:none;margin:0;padding:0}
 #add{display:flex;gap:8px;margin-top:14px}#add button{flex:none;background:var(--acc);color:var(--onx)}
 form.edit{display:grid;gap:8px;width:100%;background:var(--bg);color:var(--ink);padding:14px;border-radius:24px;border:1.5px solid var(--line)}
 form.edit label{font-size:14px;font-weight:700}form.edit div{display:flex;flex-wrap:wrap;gap:4px}
-#rt{grid-column:1/-1}
+#rt,#hw{grid-column:1/-1}#hw>*+*{margin-top:12px}
+.hw{background:var(--tint);border-radius:24px;padding:18px 20px 20px}.hw .hd{margin-bottom:4px}.hw h3{font-size:21px}.hw .md{max-width:44em}.hw h4,.hw label{display:block;font-size:15px;font-weight:700;color:var(--soft);margin:14px 0 4px}
+.hw .lk{display:flex;flex-wrap:wrap;gap:4px 18px}.hw .lk a{color:inherit;font-weight:700;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
+.hw textarea{border-radius:18px;background:var(--bg);min-height:96px}.hw .b{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}.hw .b .save{padding:0 18px;border-radius:24px}.hw .b button:not(.save){color:var(--soft);font-size:15px;padding:0 10px}
+.hw.ok{padding:8px 20px}.hw.ok .hd{margin:0;align-items:center}.hw.ok h3{font-size:17px;color:var(--soft)}.hw.ok h3::before{content:"✓ "}
+#hw details{border:1.5px solid var(--line);border-radius:20px;padding:4px 18px}#hw summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700;color:var(--soft);list-style:none}#hw summary::-webkit-details-marker{display:none}#hw summary::after{content:"보기";text-decoration:underline;text-underline-offset:4px;font-size:15px;margin-left:auto}#hw details[open]>summary::after{content:"접기"}
+#hw .late{display:flex;align-items:center;gap:0 8px;border-top:1px solid var(--line);padding:4px 0}#hw .late button{flex:none}#hw .late p{flex:1;min-width:0;margin:0;padding:8px 0}#hw .late small{display:block;color:var(--soft);font-size:15px}#hw .late button{font-size:15px;padding:0 10px}#hw .late+.hw{margin:4px 0 14px}
 #blocks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
 #blocks button{padding:10px 2px;line-height:1.35;border:2px solid var(--line);font-size:16px}
 #blocks small{display:block;font-size:14px;font-weight:500;color:var(--soft)}
@@ -145,6 +151,7 @@ body:has(#gate:not([hidden])){padding:0}#gate{min-height:100vh;display:grid;plac
  <div id="carry" hidden><p></p><button class="go" id="bring">오늘로 가져오기</button><button id="drop">그만 보기</button></div>
  <div id="v-invest" class="pg" hidden></div><div id="v-books" class="pg" hidden></div>
  <main id="v-today">
+  <section id="hw" hidden></section>
   <section><div class="hd"><h2 id="lh">그다음</h2><span id="count"></span></div><ul id="list"></ul>
    <form id="add"><input id="new" maxlength="200" placeholder="할 일 적기" aria-label="할 일 적기" autocomplete="off" disabled><button id="plus" disabled>추가</button></form></section>
   <section id="diary"><div class="hd"><h2>복기 세 줄</h2><span id="saved" role="status"></span></div>
@@ -161,4 +168,4 @@ body:has(#gate:not([hidden])){padding:0}#gate{min-height:100vh;display:grid;plac
 <button id="logout" hidden>로그아웃</button><button id="pw-open" hidden>휴대폰 앱 비밀번호</button>
 <dialog id="pw-dlg" aria-labelledby="pw-h"><form id="pw-set"><h2 id="pw-h">휴대폰 앱 비밀번호</h2><p id="pw-note" role="status"></p><input id="pw-user" type="email" autocomplete="username" aria-label="이메일" readonly><input id="pw-new" type="password" autocomplete="new-password" placeholder="새 비밀번호" aria-label="새 비밀번호" required><button id="pw-save">저장</button><button type="button" id="pw-close" class="plain">닫기</button></form></dialog>
 <script src="config.js"></script>
-<script src="app.js?v=69dd4868"></script></body></html>
+<script src="app.js?v=548d5c8e"></script></body></html>
