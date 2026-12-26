@@ -132,14 +132,14 @@ form.edit textarea{min-height:76px}
 @media(max-width:680px){.shelf .row{grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:20px 14px}.shelf .row .cov.no{font-size:14px;padding:8px 6px 8px 10px}.bk{grid-template-columns:104px minmax(0,1fr);gap:16px}.bk h1{font-size:25px}.bk .cov.no{font-size:14px;padding:8px 6px 8px 10px}.fig{font-size:13px}.fig td,.fig th{padding-left:4px}.co,.parts,.lib{grid-template-columns:minmax(0,1fr)}.bars{height:150px}main{grid-template-columns:minmax(0,1fr);gap:36px}#blocks{grid-template-columns:repeat(4,minmax(0,1fr))}#blocks button{font-size:15px}#now{padding-top:24px}}
 body:has(#gate:not([hidden])){padding:0}#gate{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--out)}#gate[hidden],#app[hidden],#gate [hidden]{display:none}
 #gate .card{background:var(--bg);border-radius:28px;padding:36px 28px;width:min(100%,400px);text-align:center;display:grid;gap:16px}#gate h1{font-size:32px}#gate p{margin:0;font-size:16px}#gate .err{font-weight:700}
-#gate button,#gate label,#gate a{background:#f5c94f;color:#3f3549;border-radius:16px;padding:14px;font-size:17px;font-weight:700;cursor:pointer;text-decoration:none}#gate button.plain{background:none;color:var(--soft)}
+#gate button,#gate label,#gate a{background:#f5c94f;color:#3f3549;border-radius:16px;padding:14px;font-size:17px;font-weight:700;cursor:pointer;text-decoration:none}#gate #verified:not([hidden])~#verify{background:none;box-shadow:inset 0 0 0 2px var(--line)}#gate button.plain{background:none;color:var(--soft)}
 #file{position:absolute;opacity:0;width:1px;height:1px}#gate label:focus-within{outline:3px solid var(--ink)}#pw-form,#pw-set{display:grid;gap:12px}#pw-form input,#pw-set input{font:inherit;font-size:16px;color:var(--ink);background:var(--tint);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;min-width:0}
 #pw-dlg{border:0;border-radius:26px;padding:28px 24px;width:min(400px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}#pw-dlg::backdrop{background:#3f354966}#pw-set p{margin:0;font-size:16px}#pw-set button{background:#f5c94f;color:#3f3549;border-radius:14px;padding:13px;font-weight:700}#pw-set button.plain{background:none;color:var(--soft)}
 #logout,#pw-open{color:inherit;font:inherit;text-decoration:underline;text-underline-offset:4px;padding:0}
 </style></head><body>
 <div id="gate"><div class="card"><h1>명냥이 공부방</h1><p id="gate-msg" role="status">여는 중</p>
 <form id="pw-form" hidden><input id="pw-id" type="email" autocomplete="username" placeholder="이메일" aria-label="이메일" required><input id="pw" type="password" autocomplete="current-password" placeholder="휴대폰 앱 비밀번호" aria-label="휴대폰 앱 비밀번호" required><button id="pw-go">들어가기</button></form>
-<button id="login" hidden>구글로 로그인</button><label id="bring-in" hidden>기록 파일 고르기<input id="file" type="file" accept=".json,application/json"></label><a id="ext" hidden>브라우저로 열기</a><button id="out" class="plain" hidden>다른 계정으로 로그인</button></div></div>
+<button id="login" hidden>구글로 로그인</button><label id="bring-in" hidden>기록 파일 고르기<input id="file" type="file" accept=".json,application/json"></label><a id="ext" hidden>브라우저로 열기</a><button id="verified" hidden>링크를 눌렀어</button><button id="verify" hidden>확인 메일 받기</button><button id="out" class="plain" hidden>다른 계정으로 로그인</button></div></div>
 <div id="app" hidden>
 <nav id="tabs" aria-label="화면"><p>명냥이 공부방</p><a href="#today" style="--c:var(--butter)">오늘</a><a href="#invest" style="--c:var(--mint)">투자 노트</a><a href="#books" style="--c:var(--lilac)">독서 노트</a></nav>
 <div id="msg" role="status" hidden><p class="in"></p></div>
@@ -171,4 +171,4 @@ body:has(#gate:not([hidden])){padding:0}#gate{min-height:100vh;display:grid;plac
 <button id="logout" hidden>로그아웃</button><button id="pw-open" hidden>휴대폰 앱 비밀번호</button>
 <dialog id="pw-dlg" aria-labelledby="pw-h"><form id="pw-set"><h2 id="pw-h">휴대폰 앱 비밀번호</h2><p id="pw-note" role="status"></p><input id="pw-user" type="email" autocomplete="username" aria-label="이메일" readonly><input id="pw-new" type="password" autocomplete="new-password" placeholder="새 비밀번호" aria-label="새 비밀번호" required><button id="pw-save">저장</button><button type="button" id="pw-close" class="plain">닫기</button></form></dialog>
 <script src="config.js"></script>
-<script src="app.js?v=548d5c8e"></script></body></html>
+<script src="app.js?v=fe0281a5"></script></body></html>
