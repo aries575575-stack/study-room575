@@ -135,7 +135,9 @@ body:has(#gate:not([hidden])){padding:0}#gate{min-height:100vh;display:grid;plac
 #gate button,#gate label,#gate a{background:#f5c94f;color:#3f3549;border-radius:16px;padding:14px;font-size:17px;font-weight:700;cursor:pointer;text-decoration:none}#gate #verified:not([hidden])~#verify{background:none;box-shadow:inset 0 0 0 2px var(--line)}#gate button.plain{background:none;color:var(--soft)}
 #file{position:absolute;opacity:0;width:1px;height:1px}#gate label:focus-within{outline:3px solid var(--ink)}#pw-form,#pw-set{display:grid;gap:12px}#pw-form input,#pw-set input{font:inherit;font-size:16px;color:var(--ink);background:var(--tint);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;min-width:0}
 #pw-dlg{border:0;border-radius:26px;padding:28px 24px;width:min(400px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}#pw-dlg::backdrop{background:#3f354966}#pw-set p{margin:0;font-size:16px}#pw-set button{background:#f5c94f;color:#3f3549;border-radius:14px;padding:13px;font-weight:700}#pw-set button.plain{background:none;color:var(--soft)}
-#logout,#pw-open{color:inherit;font:inherit;text-decoration:underline;text-underline-offset:4px;padding:0}
+#bk-dlg{border:0;border-radius:26px;padding:28px 24px;width:min(400px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}#bk-dlg::backdrop{background:#3f354966}.bk-in{display:grid;gap:12px}.bk-in p{margin:0;font-size:16px}.bk-in p:empty{display:none}.bk-in h3{margin-top:10px}
+.bk-in button,.bk-in label{background:#f5c94f;color:#3f3549;border-radius:14px;padding:13px;font-weight:700;text-align:center;cursor:pointer}.bk-in label{background:none;box-shadow:inset 0 0 0 2px var(--line)}.bk-in label:focus-within{outline:3px solid var(--ink)}.bk-in button.plain{background:none;color:var(--soft)}#bk-file{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+#logout,#pw-open,#bk-open{color:inherit;font:inherit;text-decoration:underline;text-underline-offset:4px;padding:0}
 </style></head><body>
 <div id="gate"><div class="card"><h1>명냥이 공부방</h1><p id="gate-msg" role="status">여는 중</p>
 <form id="pw-form" hidden><input id="pw-id" type="email" autocomplete="username" placeholder="이메일" aria-label="이메일" required><input id="pw" type="password" autocomplete="current-password" placeholder="휴대폰 앱 비밀번호" aria-label="휴대폰 앱 비밀번호" required><button id="pw-go">들어가기</button></form>
@@ -168,7 +170,8 @@ body:has(#gate:not([hidden])){padding:0}#gate{min-height:100vh;display:grid;plac
 </div>
 <div id="toast" role="status" hidden><span></span><button>되돌리기</button></div>
 </div>
-<button id="logout" hidden>로그아웃</button><button id="pw-open" hidden>휴대폰 앱 비밀번호</button>
+<button id="logout" hidden>로그아웃</button><button id="bk-open" hidden>백업</button><button id="pw-open" hidden>휴대폰 앱 비밀번호</button>
 <dialog id="pw-dlg" aria-labelledby="pw-h"><form id="pw-set"><h2 id="pw-h">휴대폰 앱 비밀번호</h2><p id="pw-note" role="status"></p><input id="pw-user" type="email" autocomplete="username" aria-label="이메일" readonly><input id="pw-new" type="password" autocomplete="new-password" placeholder="새 비밀번호" aria-label="새 비밀번호" required><button id="pw-save">저장</button><button type="button" id="pw-close" class="plain">닫기</button></form></dialog>
+<dialog id="bk-dlg" aria-labelledby="bk-h"><div class="bk-in"><h2 id="bk-h">백업</h2><p>기록 전체를 파일 하나로 내려받아. 개인 기록이니 나만 보는 곳에 둬.</p><button id="bk-save">백업 내려받기</button><p id="bk-last"></p><h3>지워진 기록 되살리기</h3><p>백업 파일에는 있는데 지금은 없는 것만 다시 넣어. 지금 있는 기록은 바뀌지 않아.</p><label>백업 파일 고르기<input id="bk-file" type="file" accept=".json,application/json"></label><p id="bk-note" role="status"></p><button id="bk-go" hidden>되살리기</button><button id="bk-close" class="plain">닫기</button></div></dialog>
 <script src="config.js"></script>
-<script src="app.js?v=35eafac9"></script></body></html>
+<script src="app.js?v=ba1e5957"></script></body></html>
