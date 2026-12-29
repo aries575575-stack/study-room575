@@ -69,6 +69,13 @@ dialog.big{border:0;padding:12px;border-radius:20px;background:#fbf8f3;color:#3f
 .dayh{font-size:21px;margin:26px 0 12px}
 #goals{margin-bottom:44px}#goals>form,#goals>.save{margin-bottom:18px}.goals{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:18px;align-items:start}.goal{margin:0;padding:16px 18px 18px}.goal>.hint{margin:4px 0 0}.goal h3{font-size:23px;margin:2px 0 6px}.goal .b{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}.goal.got h3::before{content:"✓ "}
 .gp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 10px}.gp .shot{max-width:none}.gp .shot img{aspect-ratio:4/3;max-height:none;object-position:center}.gp.n1,.gp.n3 .shot:first-child{grid-column:1/-1}.gp.n1{grid-template-columns:1fr}
+#rv-go{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:14px}#rv-go a{color:var(--ink);font-weight:700;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
+#v-review{gap:18px}.rvc{margin:0;padding:22px 24px 24px;color:var(--ink)}.rvc h2{margin-bottom:14px}.rv2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:18px}
+.rvn{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:16px;margin:0}.rvn div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.rvn dt{font-size:15px;color:var(--soft)}.rvn dd{margin:0;font:400 38px/1.15 Jua,sans-serif}.rvn dd small{font-size:19px}
+.rvb{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;height:200px}.rvb div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:15px}.rvb i{width:min(100%,38px);background:#a66a12;border-radius:4px 4px 0 0}.rvb .z i{height:2px;background:var(--line)}.rvb b{font-size:17px}.rvb span{margin-top:5px;color:var(--soft)}
+.rvm{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:15px}.rvm>span{color:var(--soft)}.rvm>div{min-height:44px;border-radius:8px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line)}.rvm .l1{background:#b5dfc8}.rvm .l2{background:#6fc096}.rvm .l3{background:#2a7350;color:#fff}.rvm>.fu{color:var(--soft);box-shadow:none}
+.rvr{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:11px 12px;align-items:center;font-size:16px}.rvr i{display:block;height:14px;border-radius:4px;background:#e0d6ef;overflow:hidden}.rvr i u{display:block;height:100%;background:#7a5cc4;border-radius:0 4px 4px 0}.rvr span{color:var(--soft);font-size:15px}
+.rvl{display:grid;gap:16px}.rvl h3{font-size:19px;margin-bottom:3px}.rvl p{white-space:pre-line}.rvl .to{margin-top:4px;font-weight:700}.rvl small{font-size:15px;color:var(--soft)}
 #rt,#hw{grid-column:1/-1}#hw>*+*{margin-top:12px}
 .hw{background:var(--tint);border-radius:24px;padding:18px 20px 20px}.hw .hd{margin-bottom:4px}.hw h3{font-size:21px}.hw .md{max-width:44em}.hw h4,.hw label{display:block;font-size:15px;font-weight:700;color:var(--soft);margin:14px 0 4px}
 .hw .lk{display:flex;flex-wrap:wrap;gap:4px 18px}.hw .lk a{color:inherit;font-weight:700;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
@@ -153,7 +160,7 @@ body:has(#gate:not([hidden])){padding:0}#gate{min-height:100vh;display:grid;plac
 <nav id="tabs" aria-label="화면"><p>명냥이 공부방</p><a href="#today" style="--c:var(--butter)">오늘</a><a href="#invest" style="--c:var(--mint)">투자 노트</a><a href="#folio" style="--c:var(--sky)">포트폴리오</a><a href="#books" style="--c:var(--lilac)">독서 노트</a></nav>
 <div id="msg" role="status" hidden><p class="in"></p></div>
 <section id="hero"><div class="in">
- <div id="h-invest" hidden></div><div id="h-folio" hidden></div><div id="h-books" hidden></div>
+ <div id="h-invest" hidden></div><div id="h-folio" hidden></div><div id="h-books" hidden></div><div id="h-review" hidden></div>
  <div id="h-today">
  <div class="top"><p id="date"></p><button id="today" hidden>오늘로</button><button id="prev" aria-label="지난주">‹<span> 지난주</span></button><button id="fwd" aria-label="다음 주"><span>다음 주 </span>›</button></div>
  <div id="week"></div>
@@ -161,7 +168,8 @@ body:has(#gate:not([hidden])){padding:0}#gate{min-height:100vh;display:grid;plac
 </div></div></section>
 <div class="in">
  <div id="carry" hidden><p></p></div>
- <div id="v-invest" class="pg" hidden></div><div id="v-folio" class="pg" hidden></div><div id="v-books" class="pg" hidden></div>
+ <div id="v-invest" class="pg" hidden></div><div id="v-folio" class="pg" hidden></div><div id="v-books" class="pg" hidden></div><div id="v-review" class="pg" hidden></div>
+ <nav id="rv-go" aria-label="돌아보기" hidden><a href="#review/week">이번 주 돌아보기</a><a href="#review/month">이번 달 돌아보기</a></nav>
  <main id="v-today">
   <section id="hw" hidden></section>
   <section><div class="hd"><h2 id="lh">그다음</h2><span id="count"></span></div><ul id="list"></ul>
@@ -181,4 +189,4 @@ body:has(#gate:not([hidden])){padding:0}#gate{min-height:100vh;display:grid;plac
 <dialog id="pw-dlg" aria-labelledby="pw-h"><form id="pw-set"><h2 id="pw-h">휴대폰 앱 비밀번호</h2><p id="pw-note" role="status"></p><input id="pw-user" type="email" autocomplete="username" aria-label="이메일" readonly><input id="pw-new" type="password" autocomplete="new-password" placeholder="새 비밀번호" aria-label="새 비밀번호" required><button id="pw-save">저장</button><button type="button" id="pw-close" class="plain">닫기</button></form></dialog>
 <dialog id="bk-dlg" aria-labelledby="bk-h"><div class="bk-in"><h2 id="bk-h">백업</h2><p>기록 전체를 파일 하나로 내려받아. 개인 기록이니 나만 보는 곳에 둬.</p><div class="ck1"><input type="checkbox" id="bk-pic" checked><label for="bk-pic">사진도 같이 담기 (사진이 많아지면 파일이 커져)</label></div><button id="bk-save">백업 내려받기</button><p id="bk-last"></p><h3>지워진 기록 되살리기</h3><p>백업 파일에는 있는데 지금은 없는 것만 다시 넣어. 지금 있는 기록은 바뀌지 않아.</p><label>백업 파일 고르기<input id="bk-file" type="file" accept=".json,application/json"></label><p id="bk-note" role="status"></p><button id="bk-go" hidden>되살리기</button><button id="bk-close" class="plain">닫기</button></div></dialog>
 <script src="config.js"></script>
-<script src="app.js?v=9911a1af"></script></body></html>
+<script src="app.js?v=cf94170e"></script></body></html>
