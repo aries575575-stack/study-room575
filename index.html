@@ -143,6 +143,13 @@ form.edit textarea{min-height:76px}
 #hero+.in{--ink:#ece5f3;--soft:#c9bed6;--line:#51485f;--bg:var(--out);color:var(--ink)}
 #hero+.in :is(.hw,.part,.item,form.edit,.cov,#carry,input,textarea,select){--ink:#3f3549;--soft:#62576f;--line:#d8cfdc;--bg:#fbf8f3;color:var(--ink)}
 #toast{box-shadow:0 0 0 2px var(--outink)}
+#macro{margin:0 0 12px;color:var(--ink)}body:not([data-view=today]) #macro{display:none}
+#macro .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mc{background:var(--mcb);border-radius:24px;padding:14px 20px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:center;align-content:start}.mc>*{margin:0}
+.mc h2{font-size:17px;font-weight:400;grid-column:1/-1}.mc h2 span{opacity:.85}.mc .v{font-size:clamp(23px,3vw,36px);line-height:1.2;font-family:Jua,sans-serif;white-space:nowrap}
+.mc svg{width:100%;height:42px;overflow:visible;justify-self:end;max-width:170px}.mc .d{font-weight:700;font-size:15px;grid-column:1/-1}.mc .m{font-size:15px;line-height:1.45;grid-column:1/-1;margin-top:4px}.mc .s{font-size:13px;grid-column:1/-1;margin-top:4px}
+#macro details{margin-top:4px;color:var(--outink);font-size:14px;padding:0 8px}#macro summary{cursor:pointer;min-height:36px;display:flex;align-items:center;gap:6px;width:max-content}#macro summary::before{content:"+"}#macro [open] summary::before{content:"−"}#macro details p{margin:0 0 8px;line-height:1.55}#macro summary:focus-visible{outline-color:var(--outink)}#macro a{color:inherit}
+@media(max-width:680px){#macro .three{gap:6px}.mc{padding:10px 10px 9px;border-radius:18px;grid-template-columns:minmax(0,1fr)}.mc h2{font-size:15px}.mc h2 span{display:block;font-size:13px}.mc .v{font-size:clamp(19px,5.8vw,24px)}.mc svg{height:26px;margin:2px 0;max-width:none}.mc .d{font-size:13px}.mc .m{display:none}.mc .s{font-size:12px;margin-top:2px}}
 @media(max-width:820px){body{padding:max(8px,env(safe-area-inset-top,0px)) 8px 92px}#hero{border-radius:28px}#hero .in{padding-inline:18px}
 #tabs{top:auto;right:0;width:auto;flex-direction:row;gap:6px;padding:8px 12px max(8px,env(safe-area-inset-bottom,0px));background:var(--out)}#tabs p{display:none}.top button span{display:none}.top button{font-size:22px;width:44px;padding:0}#today{width:auto!important;font-size:15px!important}.chips button{padding:0 10px}#hero .chips{gap:4px}#tabs a,#tabs a[aria-current]{flex:1;justify-content:center;margin:0;padding:0 4px;min-height:52px;border-radius:20px;font-size:clamp(13px,4vw,17px);white-space:nowrap}#tabs a:not([aria-current]){background:none;color:var(--outink)}#tabs a::before{display:none}#toast{bottom:84px!important}footer{padding-bottom:30px!important}}
 @media(max-width:680px){.shelf .row{grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:20px 14px}.shelf .row .cov.no{font-size:14px;padding:8px 6px 8px 10px}.bk{grid-template-columns:104px minmax(0,1fr);gap:16px}.bk h1{font-size:25px}.bk .cov.no{font-size:14px;padding:8px 6px 8px 10px}.fig{font-size:13px}.fig td,.fig th{padding-left:4px}.co,.parts,.lib,.pg2{grid-template-columns:minmax(0,1fr)}.bars{height:150px}main{grid-template-columns:minmax(0,1fr);gap:36px}#blocks{grid-template-columns:repeat(4,minmax(0,1fr))}#blocks button{font-size:15px}#now{padding-top:24px}}
@@ -161,6 +168,7 @@ body:has(#gate:not([hidden])){padding:0}#gate{min-height:100vh;display:grid;plac
 <div id="app" hidden>
 <nav id="tabs" aria-label="화면"><p>명냥이 공부방</p><a href="#today" style="--c:var(--butter)">오늘</a><a href="#invest" style="--c:var(--mint)">투자 노트</a><a href="#folio" style="--c:var(--sky)">포트폴리오</a><a href="#books" style="--c:var(--lilac)">독서 노트</a></nav>
 <div id="msg" role="status" hidden><p class="in"></p></div>
+<section id="macro" aria-label="금리, 물가, 환율" hidden></section>
 <section id="hero"><div class="in">
  <div id="h-invest" hidden></div><div id="h-folio" hidden></div><div id="h-books" hidden></div><div id="h-review" hidden></div>
  <div id="h-today">
@@ -191,4 +199,4 @@ body:has(#gate:not([hidden])){padding:0}#gate{min-height:100vh;display:grid;plac
 <dialog id="pw-dlg" aria-labelledby="pw-h"><form id="pw-set"><h2 id="pw-h">휴대폰 앱 비밀번호</h2><p id="pw-note" role="status"></p><input id="pw-user" type="email" autocomplete="username" aria-label="이메일" readonly><input id="pw-new" type="password" autocomplete="new-password" placeholder="새 비밀번호" aria-label="새 비밀번호" required><button id="pw-save">저장</button><button type="button" id="pw-close" class="plain">닫기</button></form></dialog>
 <dialog id="bk-dlg" aria-labelledby="bk-h"><div class="bk-in"><h2 id="bk-h">백업</h2><p>기록 전체를 파일 하나로 내려받아. 개인 기록이니 나만 보는 곳에 둬.</p><div class="ck1"><input type="checkbox" id="bk-pic" checked><label for="bk-pic">사진도 같이 담기 (사진이 많아지면 파일이 커져)</label></div><button id="bk-save">백업 내려받기</button><p id="bk-last"></p><h3>지워진 기록 되살리기</h3><p>백업 파일에는 있는데 지금은 없는 것만 다시 넣어. 지금 있는 기록은 바뀌지 않아.</p><label>백업 파일 고르기<input id="bk-file" type="file" accept=".json,application/json"></label><h3>나리가 기록 보기</h3><div class="ck1"><input type="checkbox" id="sh-on"><label for="sh-on">나리가 매일 기록을 볼 수 있게 하기 (사진은 빼고, 잠근 사본으로)</label></div><p id="bk-note" role="status"></p><button id="bk-go" hidden>되살리기</button><button id="bk-close" class="plain">닫기</button></div></dialog>
 <script src="config.js"></script>
-<script src="app.js?v=725c98db"></script></body></html>
+<script src="app.js?v=d65f50f8"></script></body></html>
